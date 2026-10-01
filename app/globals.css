@@ -1,8 +1,17 @@
 @import "tailwindcss";
+@import "tailwindcss";
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef7ef;
+  --foreground: #18231e;
 }
 
 @theme inline {
@@ -12,15 +21,154 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #eef7ef;
+}
+
+/* ================================================= */
+/* GLOBAL WELLNESS BACKGROUND                        */
+/* ================================================= */
+
+.wellness-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wellness-background-image {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("/background.png");
+
+  /*
+    Cover the entire application.
+    This makes the image behave like a visual theme.
+  */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /*
+    Make the image clearly visible.
+  */
+  opacity: 0.38;
+
+  transform: scale(1.02);
+}
+
+.wellness-background-overlay {
+  position: absolute;
+  inset: 0;
+
+  /*
+    Keeps the background visible while making
+    text and glass cards readable.
+  */
+  background:
+    linear-gradient(
+      135deg,
+      rgba(236, 248, 237, 0.45),
+      rgba(255, 255, 255, 0.20),
+      rgba(225, 244, 228, 0.42)
+    );
+}
+
+/* ================================================= */
+/* GLASS / FROSTED CARDS                             */
+/* ================================================= */
+
+.wellness-glass {
+  background: rgba(255, 255, 255, 0.72);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    0 10px 35px rgba(40, 80, 50, 0.08),
+    0 2px 8px rgba(40, 80, 50, 0.05);
+}
+
+/* Stronger glass for important cards */
+
+.wellness-glass-strong {
+  background: rgba(255, 255, 255, 0.82);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    0 12px 40px rgba(40, 80, 50, 0.10),
+    0 3px 10px rgba(40, 80, 50, 0.05);
+}
+
+/* ================================================= */
+/* SIDEBAR                                            */
+/* ================================================= */
+
+.wellness-sidebar {
+  background: rgba(255, 255, 255, 0.94);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-right: 1px solid rgba(255, 255, 255, 0.85);
+
+  box-shadow: 5px 0 25px rgba(40, 80, 50, 0.05);
+}
+
+/* ================================================= */
+/* PAGE CONTENT                                       */
+/* ================================================= */
+
+.wellness-page {
+  min-height: 100vh;
+}
+
+/* ================================================= */
+/* TABLE                                             */
+/* ================================================= */
+
+.wellness-table-header {
+  background: rgba(240, 249, 242, 0.70);
+}
+
+.wellness-table-row {
+  border-top: 1px solid rgba(120, 150, 125, 0.12);
+}
+
+.wellness-table-row:hover {
+  background: rgba(236, 248, 237, 0.45);
+}
+
+/* ================================================= */
+/* MOBILE                                            */
+/* ================================================= */
+
+@media (max-width: 768px) {
+  .wellness-background-image {
+    background-position: center;
+    opacity: 0.30;
+  }
 }
